@@ -1,0 +1,96 @@
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--united-blue:#0057b8;--united-dark-blue:#003d7a;--united-light-blue:#e8f4ff;--accent-gold:#ffc107;--success-green:#28a745;--danger-red:#dc3545;--text-dark:#333;--text-light:#666;--border-color:#ddd;--background:#f5f7fa}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:var(--background);color:var(--text-dark);line-height:1.6}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+header{background:linear-gradient(135deg,var(--united-blue),var(--united-dark-blue));color:#fff;padding:1rem 0;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+header .container{display:flex;justify-content:space-between;align-items:center}
+.logo h1{font-size:1.8rem;font-weight:700;display:inline-block;}
+#uaLogo{height:28px;margin-right:8px;vertical-align:middle}
+.flight-info{font-size:1.1rem;font-weight:500}
+main{padding:2rem 0}
+.auction-banner{background:linear-gradient(135deg,var(--accent-gold),#ff9800);color:#fff;text-align:center;padding:2rem;border-radius:15px;margin-bottom:2rem;box-shadow:0 4px 15px rgba(0,0,0,.1)}
+.auction-banner h2{font-size:2rem;margin-bottom:.5rem}
+.timer-section{margin-bottom:2rem}
+.timer-card{background:#fff;padding:2rem;border-radius:15px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,.1)}
+.timer-card h3{font-size:1.5rem;color:var(--united-blue);margin-bottom:1rem}
+.countdown{display:flex;justify-content:center;align-items:center;gap:1rem;margin:1.5rem 0}
+.time-unit{display:flex;flex-direction:column;align-items:center}
+.time-value{font-size:3rem;font-weight:700;color:var(--united-blue);background:var(--united-light-blue);padding:1rem 1.5rem;border-radius:10px;min-width:100px}
+.time-separator{font-size:3rem;font-weight:700;color:var(--united-blue)}
+.time-label{font-size:.9rem;color:var(--text-light);margin-top:.5rem;text-transform:uppercase;letter-spacing:1px}
+.boarding-info{color:var(--text-light);font-size:1.1rem}
+#boarding-time{font-weight:600;color:var(--united-blue)}
+.current-seat{margin-bottom:2rem}
+.seat-info-card{background:#fff;padding:1.5rem;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,.1)}
+.seat-info-card h3{color:var(--united-blue);margin-bottom:1rem}
+.seat-details{display:flex;align-items:center;gap:1rem}
+.seat-icon{font-size:3rem;line-height:1}
+.cabin-class{font-size:1.3rem;font-weight:600;color:var(--text-dark)}
+.seat-number{color:var(--text-light);font-size:1.1rem}
+.prev-seat{color:#999;margin-left:.5rem}
+/* Upgrade sticker */
+.upgrade-badge{display:inline-block;margin-left:8px;padding:.2rem .6rem;border-radius:999px;background:var(--success-green);color:#fff;font-size:.85rem;font-weight:700;letter-spacing:.2px;white-space:nowrap}
+.active-bids{background:#fff;padding:2rem;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,.1);margin-bottom:2rem}
+.active-bids h3{color:var(--united-blue);margin-bottom:1rem}
+.bids-list{display:flex;flex-direction:column;gap:1rem}
+.bid-item{display:flex;justify-content:space-between;align-items:center;padding:1rem;background:var(--united-light-blue);border-radius:8px;border-left:4px solid var(--united-blue)}
+.bid-details{flex:1}
+.bid-seat{font-weight:600;color:var(--text-dark)}
+.bid-amount{color:var(--united-blue);font-size:1.2rem;font-weight:700}
+.bid-status{padding:.3rem .8rem;border-radius:20px;font-size:.85rem;font-weight:600}
+.bid-status.leading{background:var(--success-green);color:#fff}
+.upgrade-options{margin-bottom:3rem}
+.upgrade-options h2{color:var(--united-blue);margin-bottom:1.5rem;font-size:1.8rem}
+.seats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+.seat-card{background:#fff;border-radius:15px;padding:1.5rem;box-shadow:0 4px 15px rgba(0,0,0,.1);transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden}
+.seat-card:hover{transform:translateY(-5px);box-shadow:0 6px 25px rgba(0,0,0,.15)}
+.seat-card.premium{border-top:4px solid #8e44ad}
+.seat-card.business{border-top:4px solid var(--united-blue)}
+.seat-card.first{border-top:4px solid var(--accent-gold)}
+.seat-card h3{font-size:1.4rem;margin-bottom:.5rem;color:var(--united-blue)}
+.seat-number-display{color:var(--text-light);margin-bottom:1rem;font-size:1rem}
+.seat-features{margin:1rem 0}
+.feature{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem;color:var(--text-light)}
+.feature::before{content:'✓';color:var(--success-green);font-weight:bold}
+.price-info{margin:1rem 0;padding:1rem;background:var(--united-light-blue);border-radius:8px}
+.current-bid{font-size:.9rem;color:var(--text-light);margin-bottom:.3rem}
+.buy-now-price{font-size:1.5rem;font-weight:700;color:var(--united-blue)}
+.buy-now-price .label{font-size:.9rem;font-weight:400;color:var(--text-light)}
+.seat-actions{display:flex;gap:.5rem;margin-top:1rem}
+.btn{padding:.8rem 1.2rem;border:none;border-radius:8px;font-size:1rem;font-weight:600;cursor:pointer;transition:.3s;flex:1}
+.btn-primary{background:var(--united-blue);color:#fff}
+.btn-primary:hover{background:var(--united-dark-blue)}
+.btn-success{background:var(--success-green);color:#fff}
+.btn-success:hover{background:#218838}
+.btn-secondary{background:#6c757d;color:#fff}
+.btn-secondary:hover{background:#5a6268}
+.auction-activity{background:#fff;padding:2rem;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,.1);margin-bottom:2rem}
+.auction-activity h3{color:var(--united-blue);margin-bottom:1rem}
+.activity-feed{max-height:300px;overflow-y:auto}
+.activity-item{padding:.8rem;border-bottom:1px solid var(--border-color);display:flex;gap:1rem}
+.activity-item:last-child{border-bottom:none}
+.activity-time{color:var(--text-light);font-size:.85rem;min-width:140px}
+.activity-text{color:var(--text-dark)}
+.modal{display:none;position:fixed;z-index:1000;left:0;top:0;width:100%;height:100%;background-color:rgba(0,0,0,.5);animation:fadeIn .3s}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal-content{background:#fff;margin:10% auto;padding:2rem;border-radius:15px;width:90%;max-width:500px;box-shadow:0 10px 40px rgba(0,0,0,.3);animation:slideIn .3s}
+@keyframes slideIn{from{transform:translateY(-50px);opacity:0}to{transform:translateY(0);opacity:1}}
+.close{color:#aaa;float:right;font-size:28px;font-weight:bold;cursor:pointer;line-height:20px}
+.close:hover,.close:focus{color:#000}
+.modal-seat-info{background:var(--united-light-blue);padding:1rem;border-radius:8px;margin-bottom:1.5rem}
+.form-group{margin-bottom:1.5rem}
+.form-group label{display:block;margin-bottom:.5rem;font-weight:600;color:var(--text-dark)}
+.form-group input{width:100%;padding:.8rem;border:2px solid var(--border-color);border-radius:8px;font-size:1rem}
+.form-group input:focus{outline:none;border-color:var(--united-blue)}
+.hint{font-size:.85rem;color:var(--text-light);margin-top:.3rem}
+.button-group{display:flex;gap:1rem;margin-top:1.5rem}
+.confirm-text{color:var(--text-dark);margin-bottom:1.5rem;font-size:1.1rem}
+.toast{visibility:hidden;min-width:250px;background:#333;color:#fff;text-align:center;border-radius:8px;padding:1rem 1.5rem;position:fixed;z-index:2000;bottom:30px;right:30px;font-size:1rem;box-shadow:0 4px 15px rgba(0,0,0,.3)}
+.toast.show{visibility:visible;animation:toastIn .5s,toastOut .5s 2.5s}
+@keyframes toastIn{from{bottom:0;opacity:0}to{bottom:30px;opacity:1}}
+@keyframes toastOut{from{bottom:30px;opacity:1}to{bottom:0;opacity:0}}
+.toast.success{background:var(--success-green)}
+.toast.error{background:var(--danger-red)}
+footer{background:var(--text-dark);color:#fff;text-align:center;padding:2rem 0;margin-top:3rem}
+.disclaimer{font-size:.85rem;color:#aaa;margin-top:.5rem}
+@media(max-width:768px){.seats-grid{grid-template-columns:1fr}.seat-actions{flex-direction:column}}

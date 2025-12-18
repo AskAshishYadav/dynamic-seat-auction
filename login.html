@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login • Seat Upgrade Auction</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Lightweight login page styling that reuses the existing theme variables */
+    body { display: flex; min-height: 100vh; align-items: center; justify-content: center; }
+    .login-card { background:#fff; width: 100%; max-width: 520px; padding: 2rem; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,.12); }
+    .login-card h1 { color: var(--united-blue); font-size: 1.6rem; margin-bottom: .75rem; }
+    .login-card p.sub { color: var(--text-light); margin-bottom: 1.25rem; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display:block; font-weight:600; margin-bottom:.4rem; color:var(--text-dark) }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+    input, select { width:100%; padding:.8rem; border:2px solid var(--border-color); border-radius:8px; font-size:1rem; }
+    input:focus, select:focus { outline:none; border-color: var(--united-blue); }
+    .btn { width:100%; margin-top: .75rem; padding: .9rem 1.2rem; border:none; border-radius:8px; background: var(--united-blue); color:#fff; font-weight:700; cursor:pointer; }
+    .btn:disabled { opacity:.6; cursor:not-allowed; }
+    .hint { font-size:.85rem; color:var(--text-light); margin-top:.35rem; }
+    .brand { display:flex; align-items:center; gap:.5rem; margin-bottom: .75rem; }
+    .brand img { height: 28px; }
+    .disclaimer { font-size:.8rem; color:#888; margin-top:1rem; }
+  </style>
+</head>
+<body>
+  <div class="login-card">
+    <div class="brand">
+      <img src="united-logo.svg" alt="United" onerror="this.style.display='none'">
+      <h1>United • Seat Upgrade Auction</h1>
+    </div>
+    <p class="sub">Enter your booking details to continue.</p>
+
+    <form id="loginForm" autocomplete="on" novalidate>
+      <div class="form-group">
+        <label for="fullName">Full name</label>
+        <input id="fullName" name="fullName" type="text" placeholder="e.g., Ashish Yadav" required />
+      </div>
+
+      <div class="form-group">
+        <label for="pnr">PNR / Record Locator</label>
+        <input id="pnr" name="pnr" type="text" maxlength="6" pattern="[A-Za-z0-9]{5,6}" placeholder="6-character code" required />
+        <div class="hint">Typically 5–6 letters/numbers (e.g., ABC1DE).</div>
+      </div>
+
+      <div class="form-group">
+        <label for="ccNumber">Card number</label>
+        <input id="ccNumber" name="ccNumber" inputmode="numeric" autocomplete="cc-number" placeholder="4111 1111 1111 1111" required />
+        <div class="hint">For demo only—nothing is processed or stored beyond your browser session.</div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="exp">Expiry (MM/YY)</label>
+          <input id="exp" name="exp" inputmode="numeric" placeholder="MM/YY" required />
+        </div>
+        <div class="form-group">
+          <label for="cvv">CVV</label>
+          <input id="cvv" name="cvv" inputmode="numeric" maxlength="4" placeholder="123" required />
+        </div>
+      </div>
+
+      <button class="btn" type="submit" id="continueBtn">Continue to auction</button>
+      <p class="disclaimer">This prototype validates inputs in-browser and stores a minimal session token (not your full card details) in <code>sessionStorage</code>. No payment is processed.</p>
+    </form>
+  </div>
+
+  <script src="login.js"></script>
+</body>
+</html>

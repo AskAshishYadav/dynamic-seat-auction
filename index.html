@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>United Airlines - Dynamic Seat Auction</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo"><h1>✈️ United Airlines</h1></div>
+      <div class="flight-info">Flight UA 1234 • SFO → NYC</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="auction-banner">
+      <h2>🎯 Exclusive Seat Upgrade Auction</h2>
+      <p>Upgrade your seat before boarding starts!</p>
+    </section>
+
+    <section class="timer-section">
+      <div class="timer-card">
+        <h3>⏰ Auction Ends In</h3>
+        <div class="countdown">
+          <div class="time-unit">
+            <div id="minutes" class="time-value">20</div>
+            <div class="time-label">Minutes</div>
+          </div>
+          <div class="time-separator">:</div>
+          <div class="time-unit">
+            <div id="seconds" class="time-value">00</div>
+            <div class="time-label">Seconds</div>
+          </div>
+        </div>
+        <div class="boarding-info">Boarding starts at <span id="boarding-time">10:00 AM</span></div>
+      </div>
+    </section>
+
+    <section class="current-seat">
+      <div class="seat-info-card">
+        <h3>Your Current Booking</h3>
+        <div class="seat-details">
+          <div class="seat-icon">💺</div>
+          <div>
+            <div class="cabin-class">Economy Class</div>
+            <div class="seat-number">Seat <span id="currentSeat">24B</span> <span id="previousSeatWrap" class="prev-seat" style="display:none">(previously <span id="previousSeat">24B</span>)</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="activeBidsSection" class="active-bids">
+      <h3>Your Active Bids</h3>
+      <div id="activeBidsList" class="bids-list">
+        <p class="no-bids">No active bids yet. Start bidding above!</p>
+      </div>
+    </section>
+
+    <section class="upgrade-options">
+      <h2>Available Upgrades</h2>
+      <div id="seatsGrid" class="seats-grid"></div>
+    </section>
+
+    <section class="auction-activity">
+      <h3>Recent Activity</h3>
+      <div id="activityFeed" class="activity-feed"></div>
+    </section>
+
+    <!-- Bid Modal -->
+    <div id="bidModal" class="modal" aria-hidden="true">
+      <div class="modal-content">
+        <span class="close">×</span>
+        <h2>Place Your Bid</h2>
+        <div id="modalSeatInfo" class="modal-seat-info"></div>
+        <form id="bidForm">
+          <div class="form-group">
+            <label for="bidAmount">Your Bid Amount ($)</label>
+            <input id="bidAmount" type="number" min="0" step="1" required />
+            <div class="hint">Minimum bid: $<span id="minBid">50</span> (≥ 50% of Buy Now)</div>
+          </div>
+          <div class="button-group">
+            <button type="button" id="cancelBid" class="btn btn-secondary">Cancel</button>
+            <button type="submit" class="btn btn-primary">Place Bid</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Buy Modal -->
+    <div id="buyModal" class="modal" aria-hidden="true">
+      <div class="modal-content">
+        <span class="close">×</span>
+        <h2>Confirm Purchase</h2>
+        <div id="buyModalSeatInfo" class="modal-seat-info"></div>
+        <p class="confirm-text">Are you sure you want to buy this upgrade now?</p>
+        <div class="button-group">
+          <button type="button" id="cancelBuy" class="btn btn-secondary">Cancel</button>
+          <button type="button" id="confirmBuy" class="btn btn-success">Confirm Purchase</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast">Toast</div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>© 2024 United Airlines. All rights reserved.</div>
+      <div class="disclaimer">Auction prices are subject to availability and final confirmation.</div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
